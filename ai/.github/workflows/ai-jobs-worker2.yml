@@ -1,0 +1,83 @@
+name: ai-jobs-worker
+# touch 2026-11-28: re-register triggers
+# v2-100 AI items 61-70 engine: polls the BotSlots app AI queue, hands each
+# pending job to OpenCode with the matching task template, posts the result
+# back. Secrets: AI_SERVICE_TOKEN (minted on the VPS, set as repo secret).
+# Vars: AI_API_URL (default https://botslots.duckdns.org).
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-jobs-worker
+  cancel-in-progress: false
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install opencode
+        run: |
+          curl -fsSL https://opencode.ai/install | bash
+          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+
+      - name: Drain up to 2 pending AI jobs
+        env:
+          AI_SERVICE_TOKEN: ${{ secrets.AI_SERVICE_TOKEN }}
+          AI_API_URL: ${{ vars.AI_API_URL }}
+        run: |
+          API="${AI_API_URL:-https://botslots.duckdns.org}"
+          Q=$(curl -fsS -m 20 -H "Authorization: Bearer $AI_SERVICE_TOKEN" \
+                   "$API/api/v1/ai/queue?limit=2" || echo '{"jobs":[]}')
+          echo "$Q" | head -c 1000
+          N=$(echo "$Q" | python3 -c 'import sys,json; print(len(json.load(sys.stdin).get("jobs",[])))' 2>/dev/null || echo 0)
+          echo "pending fetched: $N"
+          echo "$Q" > /tmp/queue.json
+
+      - name: Process each job with OpenCode
+        env:
+          AI_SERVICE_TOKEN: ${{ secrets.AI_SERVICE_TOKEN }}
+          AI_API_URL: ${{ vars.AI_API_URL }}
+        run: |
+          API="${AI_API_URL:-https://botslots.duckdns.org}"
+          python3 - <<'PY' > /tmp/jobs.txt
+import json
+try:
+    for j in json.load(open('/tmp/queue.json')).get('jobs', []):
+        print(j['id'], j['kind'], j['slot'], (j.get('payload') or '')[:1].replace('\n', ' '))
+except Exception as e:
+    pass
+PY
+          while read -r JID KIND SLOT; do
+            [ -z "$JID" ] && continue
+            PAY=$(python3 -c "
+import json
+try:
+    j=[x for x in json.load(open('/tmp/queue.json'))['jobs'] if x['id']==$JID][0]
+    print((j.get('payload') or '')[:12000])
+except Exception: pass")
+            TPL="ai-tasks/$KIND.md"
+            [ -f "$TPL" ] || TPL="ai-tasks/_generic.md"
+            opencode run "$(cat "$TPL")
+
+Slot: $SLOT
+Job id: $JID
+Input payload (logs/code/config excerpt as provided by the user):
+$PAY" > /tmp/result.md || { curl -fsS -m 20 -X POST -H "Authorization: Bearer $AI_SERVICE_TOKEN" -H 'Content-Type: application/json' -d "{\"status\":\"error\",\"result\":\"worker: opencode failed\"}" "$API/api/v1/ai/jobs/$JID/result" && continue; }
+            python3 - "$JID" <<'PY'
+import json, sys
+open('/tmp/result.json', 'w').write(json.dumps({
+    'status': 'done',
+    'result': open('/tmp/result.md').read()[:60000],
+}))
+PY
+            curl -fsS -m 20 -X POST -H "Authorization: Bearer $AI_SERVICE_TOKEN" \
+                 -H 'Content-Type: application/json' \
+                 --data @/tmp/result.json "$API/api/v1/ai/jobs/$JID/result"
+          done < /tmp/jobs.txt

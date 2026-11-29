@@ -1,0 +1,63 @@
+name: films-loop
+
+on:
+  # schedule:  # CUTOVER PENDING: uncomment after legacy repos are archived
+    # 05:07 / 17:07 UTC = 12:07 / 00:07 Krasnoyarsk
+    # - cron: '7 5,17 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: films-loop
+  cancel-in-progress: false
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: films-ci
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: ffmpeg
+        run: |
+          sudo apt-get update -qq >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          ffmpeg -version | head -1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: opencode CLI (zen free tier)
+        run: npm i -g opencode-ai@latest && opencode --version
+
+      - name: zen smoke test (non-fatal)
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          timeout -k 5 90 opencode run --format json -m opencode/deepseek-v4.1-flash-free \
+            "Reply with exactly: ZEN_OK" || echo "WARN: zen unavailable this run - heuristics only"
+
+      - name: curate + enrich + ad-break + mirror
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FILMS_REPO: ${{ github.repository }}
+        run: python3 runner/orchestrate.py
+
+      - name: commit data
+        run: |
+          git config user.name "films-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "state: films curate $(date -u +%FT%TZ) [skip ci]"
+          git push

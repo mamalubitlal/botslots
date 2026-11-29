@@ -1,0 +1,62 @@
+name: ai-build-loop
+# Hourly: hand the first unchecked BUILD_QUEUE.md item to OpenCode -> PR.
+# GitHub cron replaces platform crons for recurring AI work (owner rule).
+on:
+  # schedule:  # CUTOVER PENDING: uncomment after legacy repos are archived
+    # - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: build-loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick first unchecked item
+        id: pick
+        run: |
+          ITEM=$(grep -m1 -- '- \[ \]' BUILD_QUEUE.md || true)
+          if [ -z "$ITEM" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "item<<EOF"
+              echo "$ITEM"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: OpenCode implements the item
+        if: steps.pick.outputs.skip != 'true'
+        run: |
+          curl -fsSL https://opencode.ai/install | bash
+          export PATH="$HOME/.opencode/bin:$PATH"
+          mkdir -p build-work
+          opencode run "Implement this backlog item for the BotSlots product. Produce: (1) a short plan, (2) real code/files under build-work/, (3) an honest test or verification note. No placeholder code. Item: ${{ steps.pick.outputs.item }}"
+
+      - name: Branch + PR
+        if: steps.pick.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BR="build/$(date -u +%Y%m%d%H%M%S)"
+          git config user.name "botslots-ai-ci"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$BR"
+          sed -i '0,/-- \[ \]/s//-- [~]/' BUILD_QUEUE.md
+          git add .
+          git commit -m "build-loop: first unchecked queue item"
+          git push origin "$BR"
+          gh pr create --title "build-loop: first unchecked queue item" --body "Item: ${{ steps.pick.outputs.item }} | OpenCode output in build-work/. Merge closes it; the queue box is ticked on merge." --head "$BR" --base main

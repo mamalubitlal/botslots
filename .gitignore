@@ -1,0 +1,6 @@
+# runtime plaintext from fleet bundle decrypt (never commit)
+fleet-ci/fleet/
+fleet-ci/fleet_bundle.tar.gz
+__pycache__/
+*.pyc
+.DS_Store

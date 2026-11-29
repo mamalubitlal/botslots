@@ -1,0 +1,66 @@
+name: ai-jobs-worker
+# v2-100 AI items 61-70 engine: polls the BotSlots app AI queue, hands each
+# pending job to OpenCode with the matching task template, posts the result
+# back. Secrets: AI_SERVICE_TOKEN (minted on the VPS, set as repo secret).
+# Vars: AI_API_URL (default https://botslots.duckdns.org).
+on:
+  # schedule:  # CUTOVER PENDING: uncomment after legacy repos are archived
+    # - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-jobs-worker
+  cancel-in-progress: false
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install opencode
+        run: |
+          curl -fsSL https://opencode.ai/install | bash
+          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch pending AI jobs
+        env:
+          AI_SERVICE_TOKEN: ${{ secrets.AI_SERVICE_TOKEN }}
+          AI_API_URL: ${{ vars.AI_API_URL }}
+        run: |
+          API="${AI_API_URL:-https://botslots.duckdns.org}"
+          Q=$(curl -fsS -m 20 -H "Authorization: Bearer $AI_SERVICE_TOKEN" "$API/api/v1/ai/queue?limit=2" || echo '{"jobs":[]}')
+          printf '%s' "$Q" > /tmp/queue.json
+          jq -r '.jobs[] | "\(.id) \(.kind) \(.slot_id)"' /tmp/queue.json > /tmp/jobs.txt || true
+          echo "jobs to process:"
+          cat /tmp/jobs.txt
+
+      - name: Process each job with OpenCode
+        env:
+          AI_SERVICE_TOKEN: ${{ secrets.AI_SERVICE_TOKEN }}
+          AI_API_URL: ${{ vars.AI_API_URL }}
+        run: |
+          API="${AI_API_URL:-https://botslots.duckdns.org}"
+          while read -r JID KIND SLOT; do
+            if [ -z "$JID" ]; then continue; fi
+            PAY=$(jq -r --argjson id "$JID" '.jobs[] | select(.id == $id) | ((.payload // "")[:12000])' /tmp/queue.json)
+            TPL="ai-tasks/$KIND.md"
+            if [ ! -f "$TPL" ]; then TPL="ai-tasks/_generic.md"; fi
+            opencode run "$(cat "$TPL")
+
+            Slot id: $SLOT
+            Job id: $JID
+            Input payload (logs/config excerpt provided by the user):
+            $PAY" > /tmp/result.md || {
+              curl -fsS -m 20 -X POST -H "Authorization: Bearer $AI_SERVICE_TOKEN" -H 'Content-Type: application/json' -d '{"status":"error","result":"worker: opencode failed"}' "$API/api/v1/ai/jobs/$JID/result" || true
+              continue
+            }
+            jq -n --rawfile res /tmp/result.md '{status:"done", result:($res[0:60000])}' > /tmp/result.json
+            curl -fsS -m 20 -X POST -H "Authorization: Bearer $AI_SERVICE_TOKEN" -H 'Content-Type: application/json' --data @/tmp/result.json "$API/api/v1/ai/jobs/$JID/result" || true
+          done < /tmp/jobs.txt

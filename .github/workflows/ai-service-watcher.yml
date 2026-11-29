@@ -1,0 +1,51 @@
+name: ai-service-watcher
+# v2-AI track engine: an AI that watches the service (never GLM-direct).
+# Every 20 min: health check; on failure OpenCode produces a diagnosis and
+# files/updates a GitHub issue labeled `watcher`.
+on:
+  # schedule:  # CUTOVER PENDING: uncomment after legacy repos are archived
+    # - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Health check
+        id: hc
+        env:
+          HEALTH_URL: ${{ vars.HEALTH_URL }}
+        run: |
+          if curl -fsS -m 15 "${HEALTH_URL:-https://botslots.duckdns.org/healthz}" -o /tmp/health.json; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            curl -sS -m 15 "${HEALTH_URL:-https://botslots.duckdns.org/healthz}" > /tmp/health_out.txt 2>&1 || true
+          fi
+
+      - name: OpenCode diagnosis + issue
+        if: steps.hc.outputs.ok != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEALTH_URL: ${{ vars.HEALTH_URL }}
+        run: |
+          curl -fsSL https://opencode.ai/install | bash
+          export PATH="$HOME/.opencode/bin:$PATH"
+          OUT=$(head -c 4000 /tmp/health_out.txt || echo '(no output captured)')
+          opencode run "You are the BotSlots service watcher. Health endpoint ${HEALTH_URL:-https://botslots.duckdns.org/healthz} failed. Captured output: ${OUT}. Write a SHORT diagnosis: likely cause, immediate mitigation, exact VPS commands to check. If output is empty, say so honestly and list generic first checks (systemctl status botslots, df -h, journalctl -u botslots -n 50)." > /tmp/diagnosis.md
+          NUM=$(gh issue list --label watcher --state open --limit 1 --json number -q '.[0].number' || true)
+          BODY=$(cat /tmp/diagnosis.md)
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "$BODY"
+          else
+            gh issue create --label watcher --title "watcher: service unhealthy $(date -u +%FT%TZ)" --body "$BODY"
+          fi

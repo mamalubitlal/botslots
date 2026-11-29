@@ -1,0 +1,330 @@
+{
+ "night-of-the-living-dead-1968-colorized-george-a-romero-1968": {
+  "asset": "night-of-the-living-dead-1968-colorized-george-a-romero-1968.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768943319",
+  "size_mb": 240.0
+ },
+ "nosferatu-1922-legendado-tima-qualidade-1922": {
+  "asset": "nosferatu-1922-legendado-tima-qualidade-1922.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768963011",
+  "size_mb": 628.5
+ },
+ "ad__botslots_films_ad.mp4": {
+  "asset": "ad__botslots_films_ad.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768912940",
+  "size_mb": 3.7,
+  "b2": "movie/ad/botslots_films_ad.mp4",
+  "fid": "films-ad"
+ },
+ "clips__bbb_clip.mp4": {
+  "asset": "clips__bbb_clip.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768913440",
+  "size_mb": 10.9,
+  "b2": "movie/clips/bbb_clip.mp4",
+  "fid": "clip-bbb"
+ },
+ "clips__bbb_thumb.jpg": {
+  "asset": "clips__bbb_thumb.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768913661",
+  "size_mb": 0.0,
+  "b2": "movie/clips/bbb_thumb.jpg",
+  "fid": ""
+ },
+ "clips__dreamland_clip.mp4": {
+  "asset": "clips__dreamland_clip.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768914037",
+  "size_mb": 10.4,
+  "b2": "movie/clips/dreamland_clip.mp4",
+  "fid": "clip-dreamland"
+ },
+ "clips__tiktok_bbb.mp4": {
+  "asset": "clips__tiktok_bbb.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768914605",
+  "size_mb": 8.4,
+  "b2": "movie/clips/tiktok_bbb.mp4",
+  "fid": ""
+ },
+ "clips__tiktok_superman.mp4": {
+  "asset": "clips__tiktok_superman.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768915139",
+  "size_mb": 12.1,
+  "b2": "movie/clips/tiktok_superman.mp4",
+  "fid": ""
+ },
+ "clips__tos_clip.mp4": {
+  "asset": "clips__tos_clip.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768915540",
+  "size_mb": 9.3,
+  "b2": "movie/clips/tos_clip.mp4",
+  "fid": "clip-tos"
+ },
+ "clips__tos_thumb.jpg": {
+  "asset": "clips__tos_thumb.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768915778",
+  "size_mb": 0.0,
+  "b2": "movie/clips/tos_thumb.jpg",
+  "fid": ""
+ },
+ "films__gullivers-travels-1939.mp4": {
+  "asset": "films__gullivers-travels-1939.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768919787",
+  "size_mb": 156.1,
+  "b2": "movie/films/gullivers-travels-1939.mp4",
+  "fid": "gullivers-travels-1939"
+ },
+ "films__royal-wedding-1951.mp4": {
+  "asset": "films__royal-wedding-1951.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768924168",
+  "size_mb": 155.5,
+  "b2": "movie/films/royal-wedding-1951.mp4",
+  "fid": "royal-wedding-1951"
+ },
+ "films__somewhere-in-dreamland-1935.mp4": {
+  "asset": "films__somewhere-in-dreamland-1935.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768926680",
+  "size_mb": 62.6,
+  "b2": "movie/films/somewhere-in-dreamland-1935.mp4",
+  "fid": "somewhere-in-dreamland-1935"
+ },
+ "films__superman-mechanical-monsters-1941.mp4": {
+  "asset": "films__superman-mechanical-monsters-1941.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768928681",
+  "size_mb": 60.8,
+  "b2": "movie/films/superman-mechanical-monsters-1941.mp4",
+  "fid": "superman-mechanical-monsters-1941"
+ },
+ "full__bbb_sunflower_1080p.mp4": {
+  "asset": "full__bbb_sunflower_1080p.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768934499",
+  "size_mb": 263.3,
+  "b2": "movie/full/bbb_sunflower_1080p.mp4",
+  "fid": "big-buck-bunny"
+ },
+ "full__tears_of_steel_720p.mp4": {
+  "asset": "full__tears_of_steel_720p.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768946015",
+  "size_mb": 354.9,
+  "b2": "movie/full/tears_of_steel_720p.mp4",
+  "fid": "tears-of-steel"
+ },
+ "posters__ad_poster.jpg": {
+  "asset": "posters__ad_poster.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768947277",
+  "size_mb": 0.0,
+  "b2": "movie/posters/ad_poster.jpg",
+  "fid": ""
+ },
+ "posters__bbb_poster.jpg": {
+  "asset": "posters__bbb_poster.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768947379",
+  "size_mb": 0.0,
+  "b2": "movie/posters/bbb_poster.jpg",
+  "fid": ""
+ },
+ "posters__bbb_thumb.jpg": {
+  "asset": "posters__bbb_thumb.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768947481",
+  "size_mb": 0.0,
+  "b2": "movie/posters/bbb_thumb.jpg",
+  "fid": ""
+ },
+ "posters__dreamland_clip_poster.jpg": {
+  "asset": "posters__dreamland_clip_poster.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768947611",
+  "size_mb": 0.0,
+  "b2": "movie/posters/dreamland_clip_poster.jpg",
+  "fid": ""
+ },
+ "posters__gullivers-travels-1939.mp4.jpg": {
+  "asset": "posters__gullivers-travels-1939.mp4.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768947762",
+  "size_mb": 0.0,
+  "b2": "movie/posters/gullivers-travels-1939.mp4.jpg",
+  "fid": ""
+ },
+ "posters__royal-wedding-1951.mp4.jpg": {
+  "asset": "posters__royal-wedding-1951.mp4.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768947888",
+  "size_mb": 0.0,
+  "b2": "movie/posters/royal-wedding-1951.mp4.jpg",
+  "fid": ""
+ },
+ "posters__somewhere-in-dreamland-1935.mp4.jpg": {
+  "asset": "posters__somewhere-in-dreamland-1935.mp4.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768948024",
+  "size_mb": 0.0,
+  "b2": "movie/posters/somewhere-in-dreamland-1935.mp4.jpg",
+  "fid": ""
+ },
+ "posters__superman-mechanical-monsters-1941.mp4.jpg": {
+  "asset": "posters__superman-mechanical-monsters-1941.mp4.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768948179",
+  "size_mb": 0.0,
+  "b2": "movie/posters/superman-mechanical-monsters-1941.mp4.jpg",
+  "fid": ""
+ },
+ "posters__tos_poster.jpg": {
+  "asset": "posters__tos_poster.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768948286",
+  "size_mb": 0.0,
+  "b2": "movie/posters/tos_poster.jpg",
+  "fid": ""
+ },
+ "posters__tos_thumb.jpg": {
+  "asset": "posters__tos_thumb.jpg",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/768948358",
+  "size_mb": 0.0,
+  "b2": "movie/posters/tos_thumb.jpg",
+  "fid": ""
+ },
+ "night-of-the-living-dead-1968-english-full-hd-1968": {
+  "asset": "night-of-the-living-dead-1968-english-full-hd-1968.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/772050053",
+  "size_mb": 526.6
+ },
+ "nosferatu-1922-hd-1922": {
+  "asset": "nosferatu-1922-hd-1922.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/772052349",
+  "size_mb": 700.4
+ },
+ "night-of-the-living-dead-1968-1968": {
+  "asset": "night-of-the-living-dead-1968-1968.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/773664598",
+  "size_mb": 525.1
+ },
+ "nosferatu-1922-1922": {
+  "asset": "nosferatu-1922-1922.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/773666087",
+  "size_mb": 470.2
+ },
+ "night-of-the-living-dead-1968-doblada-al-espa-ol-full-hd-1968": {
+  "asset": "night-of-the-living-dead-1968-doblada-al-espa-ol-full-hd-1968.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/775678620",
+  "size_mb": 541.8
+ },
+ "the-cabinet-of-dr-caligari-with-spanish-subtitles-1920": {
+  "asset": "the-cabinet-of-dr-caligari-with-spanish-subtitles-1920.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/775692467",
+  "size_mb": 295.9
+ },
+ "night-of-the-living-dead-1968-4k-remaster-1968": {
+  "asset": "night-of-the-living-dead-1968-4k-remaster-1968.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/777041237",
+  "size_mb": 532.8
+ },
+ "his-girl-friday-1940": {
+  "asset": "his-girl-friday-1940.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/777053866",
+  "size_mb": 548.6
+ },
+ "the-cabinet-of-dr-caligari-1920-silent-movie-horror-1920": {
+  "asset": "the-cabinet-of-dr-caligari-1920-silent-movie-horror-1920.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/779137207",
+  "size_mb": 136.8
+ },
+ "his-girl-friday-ipod-1940": {
+  "asset": "his-girl-friday-ipod-1940.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/779156254",
+  "size_mb": 1072.8
+ },
+ "his-girl-friday-1940-1940": {
+  "asset": "his-girl-friday-1940-1940.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/780671872",
+  "size_mb": 540.8
+ },
+ "his-girl-friday-1940-p-m-1080p-blu-ray-18gb-1940": {
+  "asset": "his-girl-friday-1940-p-m-1080p-blu-ray-18gb-1940.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/783605065",
+  "size_mb": 546.4
+ },
+ "charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-1963": {
+  "asset": "charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-1963.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/783610661",
+  "size_mb": 405.2
+ },
+ "the-phantom-of-the-opera-1925-1925": {
+  "asset": "the-phantom-of-the-opera-1925-1925.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/785517660",
+  "size_mb": 634.3
+ },
+ "bronenosets-potyomkin-battleship-potemkin-1925": {
+  "asset": "bronenosets-potyomkin-battleship-potemkin-1925.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/785520159",
+  "size_mb": 302.7
+ },
+ "house-on-haunted-hill-1959-p-m-1080p-blu-ray-6-6gb-1959": {
+  "asset": "house-on-haunted-hill-1959-p-m-1080p-blu-ray-6-6gb-1959.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/787824578",
+  "size_mb": 415.3
+ },
+ "house-on-haunted-hill-1959-full-hd-1959": {
+  "asset": "house-on-haunted-hill-1959-full-hd-1959.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/789611257",
+  "size_mb": 1267.1
+ },
+ "carnival-of-souls-1962": {
+  "asset": "carnival-of-souls-1962.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/789670200",
+  "size_mb": 494.5
+ },
+ "battleship-potemkin-1925-1925": {
+  "asset": "battleship-potemkin-1925-1925.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/792105406",
+  "size_mb": 1178.1
+ },
+ "house-on-haunted-hill-1959-1959": {
+  "asset": "house-on-haunted-hill-1959-1959.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/792112291",
+  "size_mb": 694.9
+ },
+ "carnival-of-souls-1962-hi-quality-1962": {
+  "asset": "carnival-of-souls-1962-hi-quality-1962.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/793790519",
+  "size_mb": 666.7
+ },
+ "the-last-man-on-earth-1964-1964": {
+  "asset": "the-last-man-on-earth-1964-1964.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/793792012",
+  "size_mb": 516.8
+ },
+ "the-last-man-on-earth-1964-p-m-1080p-blu-ray-6-6gb-1964": {
+  "asset": "the-last-man-on-earth-1964-p-m-1080p-blu-ray-6-6gb-1964.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/796429393",
+  "size_mb": 482.5
+ },
+ "d-o-a-1949-1949": {
+  "asset": "d-o-a-1949-1949.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/796432232",
+  "size_mb": 886.7
+ },
+ "the-hitch-hiker-1953-film-noir-1953": {
+  "asset": "the-hitch-hiker-1953-film-noir-1953.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/798388092",
+  "size_mb": 307.7
+ },
+ "beat-the-devil-1953-cc-comedy-crime-01-29-20-humphrey-bogart-jennifer-jones-gina": {
+  "asset": "beat-the-devil-1953-cc-comedy-crime-01-29-20-humphrey-bogart-jennifer-jones-gina.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/798413069",
+  "size_mb": 661.1
+ },
+ "the-hitch-hiker-1953-film-noir-hd-bluray-1-11-00-1953": {
+  "asset": "the-hitch-hiker-1953-film-noir-hd-bluray-1-11-00-1953.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/800946836",
+  "size_mb": 1064.4
+ },
+ "the-little-shop-of-horrors-1960-p-m-1080p-blu-ray-5-5gb-1960": {
+  "asset": "the-little-shop-of-horrors-1960-p-m-1080p-blu-ray-5-5gb-1960.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/800949947",
+  "size_mb": 427.4
+ },
+ "charade-1963-full-movie-in-4k-cary-grant-audrey-hepburn-s-romantic-thriller-by-h": {
+  "asset": "charade-1963-full-movie-in-4k-cary-grant-audrey-hepburn-s-romantic-thriller-by-h.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/806280187",
+  "size_mb": 628.2
+ },
+ "carnival-of-souls-1962-p-m-1080p-blu-ray-7-7gb-1962": {
+  "asset": "carnival-of-souls-1962-p-m-1080p-blu-ray-7-7gb-1962.mp4",
+  "api_url": "https://api.github.com/repos/mamalubitlal/botslots-films-ci/releases/assets/806282146",
+  "size_mb": 434.1
+ }
+}
